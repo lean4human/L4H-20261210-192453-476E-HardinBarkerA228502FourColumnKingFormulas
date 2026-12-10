@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-192453-476E-HardinBarkerA228502FourColumnKingFormulas",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For each integer $n\\ge 1$, let $a(n)$ count the $n\\times 4$ binary arrays whose top-left entry is $1$ and in which no two entries equal to $1$ are adjacent horizontally, vertically or along either diagonal.\n\nProve the two empirical formulas in OEIS A228502. For every integer $n\\ge 5$,\n\n$$\na(n)=2a(n-1)+7a(n-2)-2a(n-3)-3a(n-4).\n$$\n\nThe ordinary generating series satisfies\n\n$$\n\\sum_{n\\ge 1}a(n)x^n=\\frac{x(1-x)(3+2x)}{1-2x-7x^2+2x^3+3x^4}.\n$$",
+          "title": "Hardin–Barker formulas for nonattacking kings on four-column strips (OEIS A228502)",
+          "value": "The recurrence determines the count for every taller strip from the first four counts. The generating function encodes the same sequence as a rational formal series."
+        },
+        "zh": {
+          "statement": "对每个整数 $n\\ge 1$，令 $a(n)$ 为满足以下条件的 $n\\times 4$ 二元数组的数量。左上角为 $1$，且任意两个值为 $1$ 的格子在横向、纵向及两个斜向上均不相邻。\n\n证明 OEIS A228502 中的两条经验公式。对每个整数 $n\\ge 5$，\n\n$$\na(n)=2a(n-1)+7a(n-2)-2a(n-3)-3a(n-4).\n$$\n\n普通生成级数满足\n\n$$\n\\sum_{n\\ge 1}a(n)x^n=\\frac{x(1-x)(3+2x)}{1-2x-7x^2+2x^3+3x^4}.\n$$",
+          "title": "四列条带互不攻击王计数的 Hardin–Barker 公式（OEIS A228502）",
+          "value": "递推式由前四个计数确定更高条带上的计数，生成函数将同一数列写成一个有理形式幂级数。"
+        }
+      },
+      "source": {
+        "authors": [
+          "R. H. Hardin",
+          "Colin Barker"
+        ],
+        "locator": "OEIS A228502, revision 12, NAME, OFFSET and the two FORMULA lines beginning “Empirical:” and “Empirical g.f.:”. The entry data begin 3, 5, 29, 87.",
+        "path": "README.md",
+        "prior_credit": "R. H. Hardin submitted the sequence, and Colin Barker supplied the empirical generating function. The recurrence appears without a separate byline. TrureTuring proves both formulas in D5.S3.Combinatorics.TraceAvoidingArrays.HardinA228502Kings.result at commit 5f1bb01d92f79c036c93b564d2a7931573620ef4.",
+        "revision": "2f9bb3f56220141c601488e12fe93e97fd0a5f24",
+        "sha256": "d8ab1c7214edcdfe86b773c38e13e9ef646155f725d5f114ffed0c0e806a3da5"
+      },
+      "state": "preparing",
+      "target_digest": "9a298ad7f015b5da4fcfaf56958d6eab8aace4223484d039d52e50fb4b70211f"
+    }
+  }
 }
