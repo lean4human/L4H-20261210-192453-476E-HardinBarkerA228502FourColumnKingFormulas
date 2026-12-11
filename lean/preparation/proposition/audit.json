@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At height one the row of index zero is present and horizontal adjacency still applies. Height zero is handled by the same filter for the formal extension.",
+      "clause": "board-count",
+      "conclusion": "The filtered cardinality counts the eligible boards with their actual row and column indices. The maximum coordinate distance test covers horizontal, vertical and both diagonal contacts.",
+      "definitions": "Fin n × Fin 4 → Bool is the space of binary arrays. For a positive height, row index zero exists uniquely and the corner test requires its column-zero cell to be true.",
+      "dependencies": "The only objects used here are finite function enumeration, the two Fin coordinates, Bool, and Nat.dist on ordinary natural indices.",
+      "hypotheses": "An upper-left cell is required to be occupied. The exclusion tests both coordinate distances on pairs of distinct cells and forbids joint occupancy precisely at king distance one.",
+      "nonvacuity": "At every positive height, the array occupied only at the upper-left cell satisfies all the predicates, so the count ranges over a nonempty family.",
+      "quantifiers": "The statement defines the count for each positive integer height. Every array of that height is considered, and the exclusion is tested for every pair of cells.",
+      "scope_and_credit": "This is the NAME of OEIS A228502 with the first index from OFFSET. The AUTHOR field credits R. H. Hardin on 23 August 2013.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At height one the row distance is always zero. At height two, adjacent rows interact through vertical and diagonal bonds as intended for an open rectangle.",
+      "clause": "labelled-open-boundary",
+      "conclusion": "The board count distinguishes functions with different entries at any cell. The first and last columns have distance three, so their simultaneous occupancy alone causes no violation.",
+      "definitions": "The row coordinate is in Fin n and the column coordinate is in Fin 4. Nat.dist of the representatives gives the ordinary noncyclic distance on each coordinate.",
+      "dependencies": "This interpretation uses the finite product, the value map of each Fin coordinate and the maximum of two absolute coordinate distances.",
+      "hypotheses": "Labelled rows and columns are inherent in counting functions on the fixed product of index sets. The open boundary is expressed by using absolute differences of their representatives.",
+      "nonvacuity": "A height-one row with entries 1, 0, 0, 1 is permitted and illustrates the ordinary boundary convention for the two end columns.",
+      "quantifiers": "The row and column indices distinguish every cell at each height, and the adjacency condition is imposed on all pairs of distinct cells.",
+      "scope_and_credit": "The ordinary labelled rectangle and adjacency are the conventions of the arrays described in the OEIS NAME and illustrated in its EXAMPLE.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first required case is n = 5, whose right-hand side uses precisely the heights one through four. The degree-zero extension does not enter that case.",
+      "clause": "signed-recurrence",
+      "conclusion": "The equality has coefficients 2, 7, −2 and −3 on a(n−1) through a(n−4), respectively. It is the positive proof obligation expressed in the first conjunct.",
+      "definitions": "The same literal board count occurs on both sides. Each count is cast to ℤ before multiplication, addition and subtraction.",
+      "dependencies": "The predicate depends on the literal board count and integer arithmetic. The guard keeps every natural subtraction of a lag in the sequence domain.",
+      "hypotheses": "The only antecedent is 5 ≤ n. With OEIS OFFSET 1,1, this gives n minus four at least one, so all four lagged indices are in the source sequence.",
+      "nonvacuity": "Height five is in the quantified range, and the archived sequence already supplies its four predecessor values and its observed value.",
+      "quantifiers": "The first conjunct quantifies over every natural height n and has the guard 5 ≤ n. This is the same range as the manuscript’s integers at least five.",
+      "scope_and_credit": "OEIS FORMULA line 232 marks this recurrence empirical without its own byline. The sequence itself is credited to Hardin, and the fixed Trureturing theorem proves this first conjunct.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Fin 0 has no elements. Positive heights have a unique row index of value zero, so the same expression implements the ordinary occupied corner there.",
+      "clause": "zero-coefficient",
+      "conclusion": "The filter contains no qualifying board at height zero, so its cardinality and the resulting integer coefficient of degree zero are both zero.",
+      "definitions": "The corner predicate requires an index i in Fin n with value zero and a true cell in column zero. Fin 0 has no row index.",
+      "dependencies": "The argument uses the emptiness of Fin 0 and the cardinality of the filtered enumeration. PowerSeries.mk assigns the resulting integer value to coefficient zero.",
+      "hypotheses": "The zero coefficient follows from the same board predicate that defines the positive heights. No independent assumption about a formal variable is needed.",
+      "nonvacuity": "For height one the corner predicate has a witness whenever the upper-left cell is true. Thus the empty-height outcome is specific to degree zero.",
+      "quantifiers": "The extension concerns the sole height zero. The series in Lean indexes all natural degrees, so the degree-zero coefficient must be accounted for.",
+      "scope_and_credit": "The external sequence is indexed from one in OFFSET. The manuscript gives its induced zero extension for formal series, and the definition enforces that value.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At degree zero the left-hand side has coefficient a(0) and the right-hand side has coefficient zero. At degree one the initial OEIS value is three, matching the numerator.",
+      "clause": "formal-series",
+      "conclusion": "Multiplication by the unit denominator turns Barker’s rational expression into precisely the Lean product equality. The numerator is X times one minus X times three plus two X.",
+      "definitions": "PowerSeries.mk packages the integer casts of the same board counts. PowerSeries.X is the formal variable, and the polynomial factor is the displayed denominator.",
+      "dependencies": "The correspondence uses the board count, PowerSeries.mk over ℤ and the unit criterion for a formal power series with constant coefficient one.",
+      "hypotheses": "The denominator has constant term one in the integer formal-series ring. It therefore has a multiplicative inverse, and the identity has no analytic convergence hypothesis.",
+      "nonvacuity": "The identity compares coefficients of two fully determined series. The coefficient of x on the numerator side is three, so it makes a concrete assertion at the first positive degree.",
+      "quantifiers": "The second conjunct is one equality of formal series, so it covers every coefficient. Its count series starts in degree one because the constant coefficient is zero.",
+      "scope_and_credit": "OEIS FORMULA line 234 credits Colin Barker on 12 September 2018. The fixed Trureturing result proves the same formal identity as its second conjunct.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The factor has coefficient one in degree zero. Hence multiplying by it preserves the degree-zero coefficient of the count series.",
+      "clause": "unit-denominator",
+      "conclusion": "Multiplying or dividing by the factor is reversible. Thus the rational generating assertion and the product equality require exactly the same formal series.",
+      "definitions": "The factor is 1 − 2X − 7X² + 2X³ + 3X⁴ over ℤ. All its nonconstant terms contain a positive power of the formal variable.",
+      "dependencies": "Equivalence uses the unit criterion in the formal power series ring and ordinary ring multiplication. No convergence or real-variable domain is involved.",
+      "hypotheses": "Its constant coefficient is one, a unit of ℤ. The standard formal-series unit criterion therefore permits division by that factor inside ℤ[[x]].",
+      "nonvacuity": "The unit property holds for the explicit denominator shown in the manuscript. In particular it places no constraint on an evaluation assigned to x.",
+      "quantifiers": "The polynomial factor is fixed independently of height, and multiplication by it affects every coefficient of the ordinary generating series.",
+      "scope_and_credit": "The denominator is the one in Barker’s original OEIS contribution. Clearing it is a change of representation used in the cited Lean proof.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "319a43b7eeefb341486dda28ffb63ea9296f0503df413e960294d94251715823",
+  "repository": "lean4human/L4H-20261210-192453-476E-HardinBarkerA228502FourColumnKingFormulas",
+  "reviewer_operation": "site-review-8YCzIpDxAyqP5P6NmzSYOCbuw6STqGIbyPoJYpyt0G0",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The archived OEIS A228502 NAME and OFFSET give the literal labelled open rectangular boards, the occupied upper-left corner, all four adjacency directions and the positive starting index. Both empirical FORMULA lines are represented as separate conjuncts, with the first admissible recurrence index, signed coefficients, and Barker’s entire formal generating function. The derived degree-zero value and the unit denominator explain the formal translation. The adjacent entries and the table are cross-references. The two FORMULA lines fully specify the obligations for this fixed entry and count.",
+  "source_digest": "d8ab1c7214edcdfe86b773c38e13e9ef646155f725d5f114ffed0c0e806a3da5",
+  "target_id": "proposition"
+}

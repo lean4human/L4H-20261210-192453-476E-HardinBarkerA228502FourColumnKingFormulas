@@ -1,0 +1,106 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For each integer $n\\ge 1$, let $a(n)$ count the $n\\times 4$ binary arrays whose top-left entry is $1$ and in which no two entries equal to $1$ are adjacent horizontally, vertically or along either diagonal.",
+      "id": "board-count",
+      "lean_fragment": "def hardinA228502Count (n : ℕ) : ℕ :=\n  (Finset.univ.filter (fun A : Fin n × Fin 4 → Bool =>\n    (∃ i : Fin n, i.val = 0 ∧ A (i, 0) = true) ∧\n    ∀ p q : Fin n × Fin 4, p ≠ q →\n      max (Nat.dist p.1.val q.1.val) (Nat.dist p.2.val q.2.val) = 1 →\n      ¬ (A p = true ∧ A q = true))).card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Rows and columns are labelled and the board has open boundaries.",
+      "id": "labelled-open-boundary",
+      "lean_fragment": "  (Finset.univ.filter (fun A : Fin n × Fin 4 → Bool =>\n    (∃ i : Fin n, i.val = 0 ∧ A (i, 0) = true) ∧\n    ∀ p q : Fin n × Fin 4, p ≠ q →\n      max (Nat.dist p.1.val q.1.val) (Nat.dist p.2.val q.2.val) = 1 →\n      ¬ (A p = true ∧ A q = true))).card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove the two empirical formulas in OEIS A228502. For every integer $n\\ge 5$,\n\n$$\na(n)=2a(n-1)+7a(n-2)-2a(n-3)-3a(n-4).\n$$",
+      "id": "signed-recurrence",
+      "lean_fragment": "    (∀ n : ℕ, 5 ≤ n → (hardinA228502Count n : ℤ) =\n      2 * (hardinA228502Count (n - 1) : ℤ) + 7 * (hardinA228502Count (n - 2) : ℤ) -\n        2 * (hardinA228502Count (n - 3) : ℤ) - 3 * (hardinA228502Count (n - 4) : ℤ)) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Set $a(0)=0$ for the formal series, since the board of height zero has no occupied corner.",
+      "id": "zero-coefficient",
+      "lean_fragment": "  (Finset.univ.filter (fun A : Fin n × Fin 4 → Bool =>\n    (∃ i : Fin n, i.val = 0 ∧ A (i, 0) = true) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The ordinary generating series satisfies\n\n$$\n\\sum_{n\\ge 1}a(n)x^n=\\frac{x(1-x)(3+2x)}{1-2x-7x^2+2x^3+3x^4}.\n$$",
+      "id": "formal-series",
+      "lean_fragment": "    (1 - 2 * X - 7 * X ^ 2 + 2 * X ^ 3 + 3 * X ^ 4) *\n      (PowerSeries.mk fun n => (hardinA228502Count n : ℤ)) = X * (1 - X) * (3 + 2 * X)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The denominator has constant coefficient $1$, so it is invertible in $\\mathbb{Z}[[x]]$.",
+      "id": "unit-denominator",
+      "lean_fragment": "    (1 - 2 * X - 7 * X ^ 2 + 2 * X ^ 3 + 3 * X ^ 4) *\n      (PowerSeries.mk fun n => (hardinA228502Count n : ℤ)) = X * (1 - X) * (3 + 2 * X)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-2f9bb3f56220141c601488e12fe93e97fd0a5f24",
+  "reading": {
+    "en": {
+      "contribution": "The target states both recorded formulas for the literal board count. It expresses the signed recurrence over the integers and uses a reversible denominator clearing for the formal series.",
+      "credit": "R. H. Hardin submitted OEIS A228502 on 23 August 2013. The empirical recurrence has no separate byline. Colin Barker supplied the empirical generating function on 12 September 2018. Trureturing proved both in the fixed HardinA228502Kings.result declaration.",
+      "motivation": "A strip with four columns gives a finite count of nonattacking kings with a prescribed occupied corner. A recurrence and a rational generating function encode the count for every height.",
+      "statement": "For each integer $n\\ge 1$, let $a(n)$ count the $n\\times 4$ binary arrays whose top-left entry is $1$ and in which no two entries equal to $1$ are adjacent horizontally, vertically or along either diagonal.\n\nProve the two empirical formulas in OEIS A228502. For every integer $n\\ge 5$,\n\n$$\na(n)=2a(n-1)+7a(n-2)-2a(n-3)-3a(n-4).\n$$\n\nThe ordinary generating series satisfies\n\n$$\n\\sum_{n\\ge 1}a(n)x^n=\\frac{x(1-x)(3+2x)}{1-2x-7x^2+2x^3+3x^4}.\n$$",
+      "title": "Hardin–Barker formulas for nonattacking kings on four-column strips (OEIS A228502)"
+    },
+    "zh": {
+      "contribution": "冻结命题以数组的实际基数表述两条经验公式。递推在整数环中表述，形式级数等式通过乘以可逆分母表述。",
+      "credit": "R. H. Hardin 于 2013 年 8 月 23 日提交 OEIS A228502。经验递推式所在行未单列署名。Colin Barker 于 2018 年 9 月 12 日给出经验生成函数。Trureturing 固定声明 HardinA228502Kings.result 证明两条公式。",
+      "motivation": "固定左上格被占据后，四列条带上互不攻击的王形成一个有限计数问题。递推式和有理生成函数描述所有高度的计数。",
+      "statement": "对每个整数 $n\\ge 1$，令 $a(n)$ 为满足以下条件的 $n\\times 4$ 二元数组的数量。左上角为 $1$，且任意两个值为 $1$ 的格子在横向、纵向及两个斜向上均不相邻。\n\n证明 OEIS A228502 中的两条经验公式。对每个整数 $n\\ge 5$，\n\n$$\na(n)=2a(n-1)+7a(n-2)-2a(n-3)-3a(n-4).\n$$\n\n普通生成级数满足\n\n$$\n\\sum_{n\\ge 1}a(n)x^n=\\frac{x(1-x)(3+2x)}{1-2x-7x^2+2x^3+3x^4}.\n$$",
+      "title": "四列条带互不攻击王计数的 Hardin–Barker 公式（OEIS A228502）"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-192453-476E-HardinBarkerA228502FourColumnKingFormulas",
+  "review_scope": {
+    "boundary_cases": "The corner condition forces a zero count at height zero. The first positive heights have counts 3, 5, 29 and 87 in OEIS, and the recurrence first applies at height five.",
+    "correspondence": {
+      "conclusion": "The signed recurrence holds for all heights at least five, and the integer formal generating series equals the displayed rational expression. The target conjoins the two equalities.",
+      "correspondence": "The board filter implements the literal count. The first conjunct matches the recurrence term for term, and the second clears a unit denominator from the formal generating identity.",
+      "definitions": "Count the finite functions on n labelled rows and four labelled columns whose top-left cell is occupied and whose occupied cells exclude every horizontal, vertical and diagonal neighbouring pair.",
+      "hypotheses": "Positive height defines the source sequence, and height at least five gives four positive predecessor indices. The formal series has zero initial coefficient and a denominator of constant term one.",
+      "reviewer": "site-review-8YCzIpDxAyqP5P6NmzSYOCbuw6STqGIbyPoJYpyt0G0",
+      "scope": "The target fixes width four and the occupied upper-left corner. The two formulas in the same OEIS entry address that single count. Other widths and corner-free counts belong to different questions.",
+      "source_statement": "OEIS A228502 revision 12, NAME, OFFSET 1,1 and both empirical FORMULA lines. NAME defines the arrays, and FORMULA specifies the fourth-order recurrence and the ordinary generating function."
+    },
+    "dependencies": "The correspondence uses ordinary distance on natural indices, the cardinality of a finite function filter, the integer coefficient series, and the unit criterion for the displayed denominator.",
+    "domains": "Heights and array cardinalities are natural numbers. Signed recurrence arithmetic and all formal power series coefficients are integers.",
+    "nonvacuity": "A board containing only the required upper-left occupied cell exists at each positive height. The recurrence domain includes five, and the degree-one coefficient of the series is three.",
+    "preparer": "site-publication-2f9bb3f56220141c601488e12fe93e97fd0a5f24",
+    "reviewer": "site-review-8YCzIpDxAyqP5P6NmzSYOCbuw6STqGIbyPoJYpyt0G0",
+    "source_sha256": "d8ab1c7214edcdfe86b773c38e13e9ef646155f725d5f114ffed0c0e806a3da5",
+    "target_digest": "9a298ad7f015b5da4fcfaf56958d6eab8aace4223484d039d52e50fb4b70211f"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "R. H. Hardin",
+      "Colin Barker"
+    ],
+    "locator": "OEIS A228502, revision 12, NAME, OFFSET and the two FORMULA lines beginning “Empirical:” and “Empirical g.f.:”. The entry data begin 3, 5, 29, 87.",
+    "path": "README.md",
+    "prior_credit": "R. H. Hardin submitted the sequence, and Colin Barker supplied the empirical generating function. The recurrence appears without a separate byline. TrureTuring proves both formulas in D5.S3.Combinatorics.TraceAvoidingArrays.HardinA228502Kings.result at commit 5f1bb01d92f79c036c93b564d2a7931573620ef4.",
+    "revision": "2f9bb3f56220141c601488e12fe93e97fd0a5f24",
+    "sha256": "d8ab1c7214edcdfe86b773c38e13e9ef646155f725d5f114ffed0c0e806a3da5"
+  },
+  "source_digest": "d8ab1c7214edcdfe86b773c38e13e9ef646155f725d5f114ffed0c0e806a3da5",
+  "sources": {
+    "README.md": {
+      "sha256": "d8ab1c7214edcdfe86b773c38e13e9ef646155f725d5f114ffed0c0e806a3da5"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Data.Nat.Dist\nimport Mathlib.RingTheory.PowerSeries.Basic\nimport Mathlib.Tactic\n\n/-- Counts boards with an occupied upper-left cell and king-move exclusion. -/\ndef hardinA228502Count (n : ℕ) : ℕ :=\n  (Finset.univ.filter (fun A : Fin n × Fin 4 → Bool =>\n    (∃ i : Fin n, i.val = 0 ∧ A (i, 0) = true) ∧\n    ∀ p q : Fin n × Fin 4, p ≠ q →\n      max (Nat.dist p.1.val q.1.val) (Nat.dist p.2.val q.2.val) = 1 →\n      ¬ (A p = true ∧ A q = true))).card\n\nopen PowerSeries\n\n/-- The signed recurrence and the generating series identity with the denominator cleared. -/\ndef wishpool_target_prop : Prop :=\n    (∀ n : ℕ, 5 ≤ n → (hardinA228502Count n : ℤ) =\n      2 * (hardinA228502Count (n - 1) : ℤ) + 7 * (hardinA228502Count (n - 2) : ℤ) -\n        2 * (hardinA228502Count (n - 3) : ℤ) - 3 * (hardinA228502Count (n - 4) : ℤ)) ∧\n    (1 - 2 * X - 7 * X ^ 2 + 2 * X ^ 3 + 3 * X ^ 4) *\n      (PowerSeries.mk fun n => (hardinA228502Count n : ℤ)) = X * (1 - X) * (3 + 2 * X)\n",
+    "state": "preparing",
+    "target_digest": "9a298ad7f015b5da4fcfaf56958d6eab8aace4223484d039d52e50fb4b70211f"
+  },
+  "target_id": "proposition"
+}

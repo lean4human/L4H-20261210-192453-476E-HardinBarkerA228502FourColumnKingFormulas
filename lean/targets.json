@@ -24,6 +24,30 @@
           "value": "递推式由前四个计数确定更高条带上的计数，生成函数将同一数列写成一个有理形式幂级数。"
         }
       },
+      "review": {
+        "boundary_cases": "The corner condition forces a zero count at height zero. The first positive heights have counts 3, 5, 29 and 87 in OEIS, and the recurrence first applies at height five.",
+        "correspondence": {
+          "conclusion": "The signed recurrence holds for all heights at least five, and the integer formal generating series equals the displayed rational expression. The target conjoins the two equalities.",
+          "correspondence": "The board filter implements the literal count. The first conjunct matches the recurrence term for term, and the second clears a unit denominator from the formal generating identity.",
+          "definitions": "Count the finite functions on n labelled rows and four labelled columns whose top-left cell is occupied and whose occupied cells exclude every horizontal, vertical and diagonal neighbouring pair.",
+          "hypotheses": "Positive height defines the source sequence, and height at least five gives four positive predecessor indices. The formal series has zero initial coefficient and a denominator of constant term one.",
+          "reviewer": "site-review-8YCzIpDxAyqP5P6NmzSYOCbuw6STqGIbyPoJYpyt0G0",
+          "scope": "The target fixes width four and the occupied upper-left corner. The two formulas in the same OEIS entry address that single count. Other widths and corner-free counts belong to different questions.",
+          "source_statement": "OEIS A228502 revision 12, NAME, OFFSET 1,1 and both empirical FORMULA lines. NAME defines the arrays, and FORMULA specifies the fourth-order recurrence and the ordinary generating function."
+        },
+        "dependencies": "The correspondence uses ordinary distance on natural indices, the cardinality of a finite function filter, the integer coefficient series, and the unit criterion for the displayed denominator.",
+        "domains": "Heights and array cardinalities are natural numbers. Signed recurrence arithmetic and all formal power series coefficients are integers.",
+        "evidence": {
+          "audit_sha256": "46e34b597372b2a062bd8b860e55755ac27176b51d3429b56238d40e82c38469",
+          "owner_pull_request": 1,
+          "proposal_sha256": "319a43b7eeefb341486dda28ffb63ea9296f0503df413e960294d94251715823"
+        },
+        "nonvacuity": "A board containing only the required upper-left occupied cell exists at each positive height. The recurrence domain includes five, and the degree-one coefficient of the series is three.",
+        "preparer": "site-publication-2f9bb3f56220141c601488e12fe93e97fd0a5f24",
+        "reviewer": "site-review-8YCzIpDxAyqP5P6NmzSYOCbuw6STqGIbyPoJYpyt0G0",
+        "source_sha256": "d8ab1c7214edcdfe86b773c38e13e9ef646155f725d5f114ffed0c0e806a3da5",
+        "target_digest": "9a298ad7f015b5da4fcfaf56958d6eab8aace4223484d039d52e50fb4b70211f"
+      },
       "source": {
         "authors": [
           "R. H. Hardin",
@@ -35,7 +59,7 @@
         "revision": "2f9bb3f56220141c601488e12fe93e97fd0a5f24",
         "sha256": "d8ab1c7214edcdfe86b773c38e13e9ef646155f725d5f114ffed0c0e806a3da5"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "9a298ad7f015b5da4fcfaf56958d6eab8aace4223484d039d52e50fb4b70211f"
     }
   }
